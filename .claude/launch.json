@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "app",
+      "runtimeExecutable": "E:\\backlink entity\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": ["-X", "utf8", "-m", "uvicorn", "app.main:app", "--port", "8765"],
+      "port": 8765
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "_note": "Chấm điểm site launchpad theo 2 tiêu chí độc lập (2026-12-10). URL không có trong entity_tier = không dùng cho entity; không có trong relevance = không liên quan cho backlink.",
+  "entity_tier": {
+    "A": {
+      "https://wordpress.com": "Blog thương hiệu; hồ sơ + bài viết.",
+      "https://www.blogger.com": "Blog thương hiệu (Google).",
+      "https://vimeo.com": "Kênh video thương hiệu.",
+      "https://bsky.app": "Mạng xã hội; hồ sơ có link."
+    },
+    "B": {
+      "https://sites.google.com": "Trang giới thiệu thương hiệu (Google).",
+      "https://www.dailymotion.com": "Kênh video.",
+      "https://www.flickr.com": "Album ảnh sản phẩm.",
+      "https://www.slideshare.net": "Lookbook / bảng size dạng slide.",
+      "https://www.scribd.com": "Lookbook / catalog PDF.",
+      "https://hubpages.com": "Hồ sơ tác giả + bài viết; kiểm duyệt chất lượng.",
+      "https://vocal.media": "Hồ sơ + bài viết.",
+      "https://www.behance.net": "Hồ sơ thương hiệu; đăng thiết kế/ảnh sản phẩm.",
+      "https://disqus.com": "Hồ sơ bình luận có link.",
+      "https://mastodon.social": "Mạng xã hội; link hồ sơ có thể xác minh (rel=me).",
+      "https://www.owler.com": "Hồ sơ công ty.",
+      "https://www.webwiki.com": "Trang thông tin + đánh giá website.",
+      "https://community.shopify.com": "Chỉ khi web chạy Shopify.",
+      "https://www.ukbusinessforums.co.uk": "Thị trường UK; hồ sơ doanh nghiệp."
+    },
+    "C": {
+      "https://www.calameo.com": "Tài liệu PDF.",
+      "https://www.yumpu.com": "Tài liệu PDF.",
+      "https://www.docdroid.net": "Tài liệu PDF.",
+      "https://speakerdeck.com": "Slide.",
+      "https://dribbble.com": "Hồ sơ thiết kế.",
+      "https://www.notion.so": "Trang thương hiệu (Notion Sites).",
+      "https://www.wix.com": "Web 2.0.",
+      "https://www.weebly.com": "Web 2.0.",
+      "https://www.strikingly.com": "Web 2.0.",
+      "https://www.jimdo.com": "Web 2.0.",
+      "https://www.webnode.com": "Web 2.0.",
+      "https://carrd.co": "Trang hồ sơ 1 trang.",
+      "https://write.as": "Blog tối giản.",
+      "https://www.livejournal.com": "Blog.",
+      "https://bearblog.dev": "Blog tối giản.",
+      "https://micro.blog": "Blog ngắn.",
+      "https://www.scoop.it": "Bookmark/curation.",
+      "https://www.diigo.com": "Bookmark.",
+      "https://www.pearltrees.com": "Bookmark.",
+      "https://www.are.na": "Bookmark.",
+      "https://raindrop.io": "Bookmark.",
+      "https://list.ly": "Danh sách curation.",
+      "https://www.bizsugar.com": "Bookmark doanh nghiệp nhỏ.",
+      "https://www.instructables.com": "Hồ sơ + hướng dẫn DIY (vd: đóng khung áo đấu).",
+      "https://soundcloud.com": "Hồ sơ audio (podcast nếu có).",
+      "https://www.beehiiv.com": "Newsletter.",
+      "https://www.warriorforum.com": "Diễn đàn marketing; chỉ hồ sơ.",
+      "https://forums.digitalpoint.com": "Diễn đàn webmaster; chỉ hồ sơ.",
+      "https://www.webmasterworld.com": "Diễn đàn webmaster; chỉ hồ sơ."
+    }
+  },
+  "relevance": {
+    "medium": {
+      "https://wordpress.com": "Tự đăng bài chủ đề thể thao/áo đấu có link về web.",
+      "https://www.blogger.com": "Tự đăng bài chủ đề thể thao.",
+      "https://hubpages.com": "Bài dài chủ đề thể thao; có kiểm duyệt.",
+      "https://vocal.media": "Có cộng đồng thể thao (Unbalanced)."
+    }
+  }
+}

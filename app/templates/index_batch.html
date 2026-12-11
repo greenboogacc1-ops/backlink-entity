@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ batch.name }} <span class="muted small">{{ rows|length }} link</span></h1>
+{% if request.query_params.get('checking') %}
+<div class="card small">Đang kiểm tra ở nền. Tải lại trang sau vài phút.</div>
+{% endif %}
+<div class="card" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+  <a href="/index-batches/{{ batch.id }}/urls.txt" target="_blank"><button type="button">Xuất danh sách URL (.txt)</button></a>
+  <form method="post" action="/index-batches/{{ batch.id }}/submitted"><button>Đánh dấu đã gửi index</button></form>
+  <form method="post" action="/index-batches/{{ batch.id }}/check"><button>Kiểm tra index ngay</button></form>
+  <span class="muted small">Đã gửi: {{ batch.submitted_at or 'chưa' }}</span>
+</div>
+<div class="card">
+  <table>
+    <thead><tr><th>Web</th><th>Hạng</th><th>Nền tảng</th><th>URL</th><th>Trạng thái</th><th>Index</th><th>Kiểm tra lúc</th></tr></thead>
+    <tbody>
+    {% for p in rows %}
+      <tr>
+        <td>{{ p.prop_name }}</td>
+        <td>{{ p.entity_tier or '' }}</td>
+        <td>{{ p.platform_name or '—' }}</td>
+        <td class="small"><a href="{{ p.source_url }}" target="_blank" rel="noopener">{{ p.source_url[:70] }}</a></td>
+        <td><span class="pill {{ p.status }}">{{ p.status }}</span></td>
+        <td>{{ {1:'Đã index',0:'Chưa'}.get(p.indexed, '—') }}</td>
+        <td class="small muted">{{ p.last_index_check or '—' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

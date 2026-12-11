@@ -1,0 +1,94 @@
+{
+  "_note": "Công thức cho script entity_runner. signup = nơi tạo tài khoản; edit = trang sửa hồ sơ (script điền ở đây); profile = mẫu URL công khai ({handle}, {domain}). public=false: không có URL công khai, không đưa vào đợt index. Các URL edit/profile cần xác minh lần chạy đầu.",
+  "Facebook Page": {
+    "signup": "https://www.facebook.com/pages/create",
+    "edit": null,
+    "profile": "https://www.facebook.com/{handle}",
+    "steps": "Đăng nhập Facebook cá nhân trước (Facebook không có 'Sign up with Google'). Trang tạo Page có sẵn ô Tên, Category, Bio — script điền ngay ở đó. Category chọn 'Clothing Store' bằng tay."
+  },
+  "Instagram (Business)": {
+    "signup": "https://www.instagram.com/accounts/emailsignup/",
+    "edit": "https://www.instagram.com/accounts/edit/",
+    "profile": "https://www.instagram.com/{handle}/",
+    "steps": "Đăng ký bằng email (Instagram không có Google sign-up) hoặc qua Facebook. Sau đó Settings → Account type → Switch to professional → Business. Link web thêm trong mục 'Links'."
+  },
+  "Pinterest Business": {
+    "signup": "https://www.pinterest.com/business/create/",
+    "edit": "https://www.pinterest.com/settings/",
+    "profile": "https://www.pinterest.com/{handle}/",
+    "steps": "Chọn 'Continue with Google'. Sau khi có tài khoản: Settings → Claimed accounts → Claim website (cần thêm thẻ meta vào theme Shopify)."
+  },
+  "X (Twitter)": {
+    "signup": "https://x.com/i/flow/signup",
+    "edit": "https://x.com/settings/profile",
+    "profile": "https://x.com/{handle}",
+    "steps": "Chọn 'Sign up with Google'. Đổi username thành handle chuẩn: Settings → Your account → Account information → Username."
+  },
+  "TikTok": {
+    "signup": "https://www.tiktok.com/signup",
+    "edit": "https://www.tiktok.com/@{handle}",
+    "profile": "https://www.tiktok.com/@{handle}",
+    "steps": "Chọn 'Continue with Google'. Trên trang hồ sơ bấm 'Edit profile' rồi nhấn Enter để script điền. Link web trong bio cần Business account."
+  },
+  "YouTube Channel": {
+    "signup": "https://www.youtube.com/create_channel",
+    "edit": "https://studio.youtube.com/",
+    "profile": "https://www.youtube.com/@{handle}",
+    "steps": "Dùng ngay Gmail của web. Trong YouTube Studio: Customization → Basic info (mô tả, link) và Branding (ảnh). Mở đúng tab rồi nhấn Enter."
+  },
+  "LinkedIn Company Page": {
+    "signup": "https://www.linkedin.com/company/setup/new/",
+    "edit": null,
+    "profile": "https://www.linkedin.com/company/{handle}/",
+    "steps": "Cần tài khoản LinkedIn cá nhân (có 'Continue with Google'). Trang tạo Company có ô Name, URL, Website, Tagline — script điền ngay ở đó. Industry, size, type chọn tay."
+  },
+  "Google Merchant Center": {
+    "signup": "https://merchants.google.com",
+    "edit": null,
+    "profile": null,
+    "public": false,
+    "steps": "Không có URL công khai. Nên kết nối qua app Google & YouTube trong Shopify thay vì tạo tay. RỦI RO CAO với hàng không cấp phép — đọc ghi chú trong catalog."
+  },
+  "Google Business Profile": {
+    "signup": "https://business.google.com/create",
+    "edit": null,
+    "profile": null,
+    "steps": "Chỉ khi có địa chỉ/kho thật. Script bỏ qua nếu hồ sơ chưa có địa chỉ."
+  },
+  "Trustpilot Business": {
+    "signup": "https://business.trustpilot.com/signup",
+    "edit": null,
+    "profile": "https://www.trustpilot.com/review/{domain}",
+    "steps": "Đăng ký bằng email theo tên miền (vd support@{domain}) để xác minh. Trang công khai tự có theo domain."
+  },
+  "Threads": {
+    "signup": "https://www.threads.com/login",
+    "edit": "https://www.threads.com/@{handle}",
+    "profile": "https://www.threads.com/@{handle}",
+    "steps": "Đăng nhập bằng Instagram của web (làm Instagram trước). Bấm 'Edit profile' rồi nhấn Enter."
+  },
+  "WordPress.com": {
+    "signup": "https://wordpress.com/start",
+    "edit": "https://wordpress.com/me",
+    "profile": "https://{handle}.wordpress.com/",
+    "steps": "Chọn 'Continue with Google', gói Free, địa chỉ {handle}.wordpress.com. Trang /me có Display name, About me, Web address."
+  },
+  "Blogger": {
+    "signup": "https://www.blogger.com/",
+    "edit": null,
+    "profile": "https://{handle}.blogspot.com/",
+    "steps": "Dùng Gmail của web. Tạo blog với địa chỉ {handle}.blogspot.com; mô tả blog trong Settings → Basic."
+  },
+  "Vimeo": {
+    "signup": "https://vimeo.com/join",
+    "edit": "https://vimeo.com/settings/profile",
+    "profile": "https://vimeo.com/{handle}",
+    "steps": "Chọn 'Continue with Google'. Đổi Vimeo URL thành handle trong Settings."
+  },
+  "Bluesky": {
+    "signup": "https://bsky.app/",
+    "edit": null,
+    "profile": "https://bsky.app/profile/{handle}.bsky.social",
+    "steps": "Đăng ký bằng email. Nên đổi handle thành chính domain ({domain}) qua bản ghi DNS — tín hiệu entity rất mạnh. Mở 'Edit profile' rồi nhấn Enter."
+  }
+}

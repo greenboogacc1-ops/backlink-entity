@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}{{ prop.name }} · Entity & Backlink{% endblock %}
+{% block content %}
+<h1>{{ prop.name }} <span class="muted small">{{ prop.domain }} · {{ prop.geo }}</span></h1>
+{% if request.query_params.get('checking') %}
+<div class="card small">Đang kiểm tra link ở nền. Tải lại trang sau vài phút để xem kết quả.</div>
+{% endif %}
+
+{% if request.query_params.get('fetched') %}
+<div class="card small">Đã đọc web. Các ô còn trống đã được điền; mạng xã hội tìm thấy trên web đã được ghi vào "Link đã đặt". Kiểm tra lại rồi bấm Lưu.</div>
+{% endif %}
+
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+    <h2 style="margin:0">Lấy thông tin từ web</h2>
+    <form method="post" action="/property/{{ prop.id }}/fetch" onsubmit="this.querySelector('button').textContent='Đang đọc web… (10–40 giây)'">
+      <button>Lấy thông tin từ web</button></form>
+  </div>
+  {% if snapshot %}
+  <p class="small muted">Lần đọc gần nhất: {{ snap_at }} · Nền tảng: <b>{{ snapshot.platform or '?' }}</b>
+    {% if snapshot.errors %} · <span style="color:var(--bad)">{{ snapshot.errors|join(', ') }}</span>{% endif %}</p>
+  <div class="grid2 small">
+    <div><b>Trang tìm thấy:</b>
+      {% for k, v in (snapshot.pages or {}).items() %}<br>{{ k }}: <a href="{{ v.url }}" target="_blank" rel="noopener">{{ v.url }}</a>{% else %} không có{% endfor %}</div>
+    <div><b>Mạng xã hội đã có trên web:</b>
+      {% for k, v in (snapshot.socials or {}).items() %}<br>{{ k }}: <a href="{{ v }}" target="_blank" rel="noopener">{{ v }}</a>{% else %} không có{% endfor %}</div>
+  </div>
+  {% else %}
+  <p class="small muted">Đọc trang chủ, About, Contact, chính sách Shipping/Returns (Shopify, BigCommerce) để điền sẵn hồ sơ bên dưới. Chỉ điền ô trống; không ghi đè khi hồ sơ đã khoá.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Hồ sơ entity chuẩn {% if entity and entity.locked %}<span class="pill live">Đã duyệt · khoá</span>{% endif %}</h2>
+  <p class="muted small">Tên, URL, handle, logo, email, điện thoại phải <b>giống hệt</b> ở mọi nền tảng. Bio dài viết nhiều phiên bản để không trùng lặp.</p>
+  {% if warnings %}
+  <div class="small" style="background:#fef3c7; color:#92400e; padding:8px 12px; border-radius:6px; margin-bottom:10px">
+    <b>Cảnh báo thương hiệu:</b> {{ warnings|join(' · ') }}. Tên giải đấu/đội và các từ "official, licensed, authentic"
+    dễ khiến hồ sơ bị gỡ hoặc bị khiếu nại vi phạm thương hiệu. Chỉ dùng khi đúng theo giấy phép.</div>
+  {% endif %}
+  <form method="post" action="/property/{{ prop.id }}/entity">
+    <div class="grid2">
+      <label>Tên thương hiệu<input name="brand_name" value="{{ entity.brand_name if entity else prop.name }}" required></label>
+      <label>Handle (username thống nhất)<input name="handle" value="{{ entity.handle or '' }}" placeholder="vd: brandjerseys"></label>
+      <label>Tên pháp lý công ty<input name="legal_name" value="{{ entity.legal_name or '' }}"></label>
+      <label>Danh mục chính<input name="categories" value="{{ entity.categories or '' }}"></label>
+      <label>Giao hàng tới<input name="ships_to" value="{{ entity.ships_to or '' }}"></label>
+      <label>Câu về cấp phép (chỉ ghi đúng theo giấy phép)<input name="licensed_note" value="{{ entity.licensed_note or '' }}"></label>
+      <label>Loại schema<select name="schema_type">
+        {% for t in ['OnlineStore','Organization','LocalBusiness'] %}
+        <option {% if entity and entity.schema_type==t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+      </select></label>
+      <label>Tagline<input name="tagline" value="{{ entity.tagline or '' }}"></label>
+      <label>Logo URL<input name="logo_path" value="{{ entity.logo_path or '' }}"></label>
+      <label>Email công khai<input name="email_public" value="{{ entity.email_public or '' }}"></label>
+      <label>Điện thoại<input name="phone" value="{{ entity.phone or '' }}"></label>
+      <label>Gmail đi link<input name="gmail" value="{{ prop.gmail or '' }}"></label>
+      <label>Chrome profile<input name="chrome_profile" value="{{ prop.chrome_profile or '' }}"></label>
+      <label>GA / GTM ID<input name="ga_id" value="{{ prop.ga_id or '' }}"></label>
+      <label>Địa chỉ (nếu có)<input name="address" value="{{ entity.address or '' }}"></label>
+    </div>
+    <label style="margin-top:10px">Bio ngắn (≤160 ký tự)<textarea name="bio_short" rows="2" maxlength="160">{{ entity.bio_short or '' }}</textarea></label>
+    <label style="margin-top:10px">Bio dài chuẩn (300–600 ký tự)<textarea name="bio_long" rows="4">{{ entity.bio_long or '' }}</textarea></label>
+    <label style="margin-top:10px">Các phiên bản bio khác (mỗi phiên bản cách nhau bằng một dòng chỉ có ---)<textarea name="bio_variants" rows="6">{{ entity.bio_variants or '' }}</textarea></label>
+    <label style="margin-top:10px">Nội dung About lấy từ web (tham khảo để viết bio)<textarea rows="4" readonly>{{ entity.about_source or '' }}</textarea></label>
+    <p style="display:flex; gap:16px; align-items:center">
+      <span style="display:inline-flex; gap:6px; align-items:center; font-size:13px"><input type="checkbox" name="locked" value="1" {% if entity and entity.locked %}checked{% endif %}> Đã duyệt, khoá hồ sơ</span>
+      <button>Lưu hồ sơ</button></p>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Checklist entity link</h2>
+  <p class="small muted">Đi hồ sơ bán tự động (chạy trong PowerShell tại thư mục dự án):
+    <code>.\.venv\Scripts\python.exe -X utf8 scripts\entity_runner.py {{ prop.domain }} --tier A</code></p>
+  <table>
+    <thead><tr><th>Hạng</th><th>Nền tảng</th><th>Loại</th><th>Google sign-up</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+    {% for f in checklist %}
+      <tr>
+        <td><span class="pill {{ {'A':'live','B':'planned'}.get(f.entity_tier,'') }}">{{ f.entity_tier }}</span></td>
+        <td><a href="{{ f.submit_url or f.url }}" target="_blank" rel="noopener">{{ f.name }}</a>{% if f.needs_address %} <span class="muted small">· cần địa chỉ</span>{% endif %}</td>
+        <td>{{ f.kind }}</td>
+        <td>{{ 'Có' if f.google_signup else '—' }}</td>
+        <td>{% if f.pstatus %}<span class="pill {{ f.pstatus }}">{{ f.pstatus }}</span>{% else %}<span class="muted">chưa làm</span>{% endif %}</td>
+        <td class="small muted">{{ f.rules }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Link đã đặt</h2>
+  <form class="inline" method="post" action="/property/{{ prop.id }}/placement" style="margin-bottom:14px">
+    <label>URL hồ sơ / bài viết<input name="source_url" size="40" required></label>
+    <label>Nền tảng<select name="platform_id"><option value="">—</option>
+      {% for f in platforms %}<option value="{{ f.id }}">{{ '[' ~ f.entity_tier ~ '] ' if f.entity_tier }}{{ f.name }}</option>{% endfor %}
+    </select></label>
+    <label>Trỏ về URL<input name="target_url" placeholder="https://{{ prop.domain }}/"></label>
+    <label>Anchor<input name="anchor"></label>
+    <label>Trạng thái<select name="status"><option>live</option><option>planned</option></select></label>
+    <button>Thêm</button>
+  </form>
+  <form method="post" action="/property/{{ prop.id }}/check" style="margin-bottom:10px"><button>Kiểm tra ngay</button></form>
+  <table>
+    <thead><tr><th>Nguồn</th><th>Nền tảng</th><th>Trạng thái</th><th>HTTP</th><th>Có link</th><th>Rel</th><th>Index</th><th>Kiểm tra lúc</th><th></th></tr></thead>
+    <tbody>
+    {% for p in placements %}
+      <tr>
+        <td class="small"><a href="{{ p.source_url }}" target="_blank" rel="noopener">{{ p.source_url[:60] }}</a></td>
+        <td>{{ p.platform_name or '—' }}</td>
+        <td><span class="pill {{ p.status }}">{{ p.status }}</span></td>
+        <td>{{ p.http_status or '—' }}</td>
+        <td>{{ {1:'Có',0:'Không thấy'}.get(p.link_found, '—') }}</td>
+        <td>{{ p.rel or '—' }}</td>
+        <td>{{ {1:'Đã index',0:'Chưa'}.get(p.indexed, '—') }}</td>
+        <td class="small muted">{{ p.last_checked or '—' }}</td>
+        <td><form method="post" action="/placement/{{ p.id }}/delete" onsubmit="return confirm('Xoá link này?')"><button class="ghost">Xoá</button></form></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="9" class="muted">Chưa có link nào.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>JSON-LD sameAs</h2>
+  <p class="muted small">Dán vào &lt;head&gt; trang chủ. Tự cập nhật theo các entity link đang live.</p>
+  <pre>{{ jsonld }}</pre>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+{% set tier_label = {'A':'A · mạnh','B':'B · vừa','C':'C · phụ'} %}
+{% set rel_label = {'high':'Cao','medium':'TB','none':'Không'} %}
+{% if group == 'entity' %}
+<h1>Nền tảng entity <span class="muted small">{{ rows|length }} mục</span></h1>
+<p class="muted small">Chấm theo <b>độ uy tín</b> để đặt hồ sơ thương hiệu, không xét chủ đề.
+  A = nguồn lớn Google dùng để nhận diện thương hiệu · B = uy tín vừa, hồ sơ thường được index · C = phụ, làm sau cùng.</p>
+{% else %}
+<h1>Catalog backlink <span class="muted small">{{ rows|length }} mục</span></h1>
+<p class="muted small">Chấm theo <b>mức liên quan chủ đề</b> áo đấu / thể thao.</p>
+{% endif %}
+<div class="card">
+  <form class="inline" method="get">
+    <input type="hidden" name="group" value="{{ group }}">
+    {% if group == 'entity' %}
+    <label>Hạng<select name="tier"><option value="">Tất cả</option>
+      {% for t in ['A','B','C'] %}<option value="{{ t }}" {% if t==tier %}selected{% endif %}>{{ tier_label[t] }}</option>{% endfor %}</select></label>
+    {% else %}
+    <label>Liên quan chủ đề<select name="rel">
+      {% for v, t in [('useful','Cao + Trung bình'),('high','Cao'),('medium','Trung bình'),('none','Không liên quan'),('all','Tất cả')] %}
+      <option value="{{ v }}" {% if v==rel %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+    {% endif %}
+    <label>Loại<select name="kind"><option value="">Tất cả</option>
+      {% for k in kinds %}<option {% if k==kind %}selected{% endif %}>{{ k }}</option>{% endfor %}</select></label>
+    <label>Tìm (tên, chủ đề, ghi chú)<input name="q" value="{{ q }}"></label>
+    <button>Lọc</button>
+  </form>
+</div>
+<div class="card">
+  <table>
+    <thead><tr>
+      <th>{{ 'Hạng' if group=='entity' else 'Liên quan' }}</th><th class="num">Ưu tiên</th><th>Tên</th><th>Loại</th>
+      {% if group == 'entity' %}<th>Google sign-up</th><th>Cần địa chỉ</th><th>Backlink</th>{% else %}<th>Chủ đề</th><th>Entity</th>{% endif %}
+      <th>Ghi chú</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        {% if group == 'entity' %}
+        <td><span class="pill {{ {'A':'live','B':'planned'}.get(r.entity_tier,'') }}">{{ tier_label.get(r.entity_tier) }}</span></td>
+        {% else %}
+        <td><span class="pill {{ {'high':'live','medium':'planned','none':'lost'}.get(r.relevance,'') }}">{{ rel_label.get(r.relevance, r.relevance) }}</span></td>
+        {% endif %}
+        <td class="num">{{ r.priority }}</td>
+        <td><a href="{{ r.submit_url or r.url }}" target="_blank" rel="noopener">{{ r.name }}</a>{% if r.needs_review %} <span class="muted small">· cần xác minh</span>{% endif %}</td>
+        <td>{{ r.kind }}</td>
+        {% if group == 'entity' %}
+        <td>{{ 'Có' if r.google_signup else '' }}</td>
+        <td>{{ 'Có' if r.needs_address else '' }}</td>
+        <td class="small">{{ rel_label.get(r.relevance) if r.relevance != 'none' else '' }}</td>
+        {% else %}
+        <td class="small">{{ r.topics }}</td>
+        <td class="small">{{ r.entity_tier or '' }}</td>
+        {% endif %}
+        <td class="small muted">{{ (r.rules or '')[:180] }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

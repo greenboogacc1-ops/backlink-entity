@@ -1,0 +1,13 @@
+.venv/
+.env
+browser_profiles/
+data/raw/
+data/shots/
+data/cdp_state.json
+data/*.log
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+.claude/settings.local.json
+__pycache__/
+*.pyc

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard portfolio</h1>
+
+<div class="kpis" style="margin-bottom:20px">
+  <div class="kpi"><span class="muted small">Số web</span><b>{{ props|length }}</b></div>
+  <div class="kpi"><span class="muted small">Link live</span><b>{{ props|sum(attribute='live') }}</b></div>
+  <div class="kpi"><span class="muted small">Link mất</span><b>{{ props|sum(attribute='lost') }}</b></div>
+  <div class="kpi"><span class="muted small">Đã index</span><b>{{ props|sum(attribute='indexed') }}</b></div>
+  <div class="kpi"><span class="muted small">Chi phí API tháng này</span><b>${{ '%.2f'|format(spend) }}</b></div>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr>
+      <th>Web</th><th>Thị trường</th><th>Gmail</th>
+      <th class="num">Entity live</th><th class="num">Link live</th><th class="num">Mất</th>
+      <th class="num">Index</th><th class="num">Đang chờ</th>
+    </tr></thead>
+    <tbody>
+    {% for p in props %}
+      <tr>
+        <td><a href="/property/{{ p.id }}"><b>{{ p.name }}</b></a><br><span class="muted small">{{ p.domain }}</span></td>
+        <td>{{ p.geo }}</td>
+        <td class="small">{{ p.gmail or '—' }}</td>
+        <td class="num">{{ p.entity_live }} / {{ n_entity }}</td>
+        <td class="num">{{ p.live }}</td>
+        <td class="num">{% if p.lost %}<span class="pill lost">{{ p.lost }}</span>{% else %}0{% endif %}</td>
+        <td class="num">{{ p.indexed }}</td>
+        <td class="num">{{ p.planned }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="8" class="muted">Chưa có web nào. Thêm web đầu tiên ở dưới.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Thêm web</h2>
+  <form class="inline" method="post" action="/property">
+    <label>Tên thương hiệu<input name="name" required></label>
+    <label>Domain<input name="domain" placeholder="example.com" required></label>
+    <label>Thị trường<select name="geo"><option>US</option><option>EU</option><option>UK</option><option>US,EU</option></select></label>
+    <label>Gmail dùng cho web<input name="gmail" type="email"></label>
+    <label>Chrome profile<input name="chrome_profile" placeholder="VD: Web A"></label>
+    <button>Thêm</button>
+  </form>
+</div>
+{% endblock %}

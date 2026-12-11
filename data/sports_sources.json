@@ -1,0 +1,23 @@
+[
+  {"name": "SportsLogos.Net Forums", "url": "https://boards.sportslogos.net", "kind": "forum", "priority": 75, "entity_tier": "B", "topics": "jerseys,uniforms,design", "rules": "Có chuyên mục concept/thiết kế đồng phục. Chia sẻ thiết kế custom của riêng bạn; không đăng hàng mang tên/logo đội."},
+  {"name": "RealGM Forums", "url": "https://forums.realgm.com", "kind": "forum", "priority": 50, "entity_tier": "C", "topics": "nba,basketball", "rules": "Chỉ dùng hồ sơ; diễn đàn fan NBA không hợp quảng bá hàng không cấp phép."},
+  {"name": "Baseball Fever", "url": "https://www.baseball-fever.com", "kind": "forum", "priority": 50, "entity_tier": "C", "topics": "mlb,baseball", "rules": "Chỉ dùng hồ sơ."},
+  {"name": "Footballguys Forums", "url": "https://forums.footballguys.com", "kind": "forum", "priority": 50, "entity_tier": "C", "topics": "nfl,fantasy football", "rules": "Chỉ dùng hồ sơ. Góc tiềm năng: áo custom cho giải fantasy football (in tên đội fantasy)."},
+  {"name": "HFBoards", "url": "https://forums.hfboards.com", "kind": "forum", "priority": 40, "entity_tier": "C", "topics": "nhl,hockey", "rules": "Chỉ dùng hồ sơ; chỉ khi bán áo hockey."},
+  {"name": "BigSoccer", "url": "https://www.bigsoccer.com/forums/", "kind": "forum", "priority": 45, "entity_tier": "C", "topics": "soccer", "rules": "Có chuyên mục đội phong trào/amateur."},
+  {"name": "Reddit r/jerseys", "url": "https://www.reddit.com/r/jerseys", "kind": "community", "priority": 45, "topics": "jerseys", "rules": "Cộng đồng chủ yếu bàn hàng chính hãng/phân biệt hàng giả — rủi ro bị phản ứng. Chỉ chia sẻ kiến thức, không quảng bá."},
+  {"name": "Reddit r/fantasyfootball", "url": "https://www.reddit.com/r/fantasyfootball", "kind": "community", "priority": 50, "topics": "fantasy football", "rules": "Đọc luật sub. Chủ đề áo custom cho league fantasy / quà cho người thắng giải."},
+
+  {"name": "Blog 'custom jersey' write for us", "url": "https://www.google.com/search?q=%22custom+jerseys%22+%22write+for+us%22", "kind": "outreach", "priority": 70, "topics": "custom apparel,teamwear", "rules": "Tìm blog nhận guest post về đồng phục đội, in áo, teamwear. Ghi từng blog tìm được vào catalog. Tránh site bán link hàng loạt."},
+  {"name": "Blog quà tặng (gift guide)", "url": "https://www.google.com/search?q=%22gift+guide%22+%22sports+fan%22+%22submit+a+product%22", "kind": "outreach", "priority": 70, "topics": "gifts,personalized", "rules": "Áo in tên/số là quà cá nhân hoá: liên hệ blog gift guide (Ngày của Cha, Giáng sinh, sinh nhật) để được đưa vào danh sách."},
+  {"name": "Blog đội phong trào / youth sports", "url": "https://www.google.com/search?q=youth+sports+blog+%22guest+post%22", "kind": "outreach", "priority": 68, "topics": "youth sports,rec leagues,teamwear", "rules": "Blog dành cho phụ huynh, huấn luyện viên, giải phong trào: bài về chọn đồng phục đội, in tên số."},
+  {"name": "Tài trợ đội / giải phong trào địa phương", "url": "https://www.google.com/search?q=%22our+sponsors%22+youth+football+league", "kind": "outreach", "priority": 72, "topics": "sponsorship,youth sports", "rules": "Tài trợ áo hoặc giảm giá cho đội/giải trẻ → link từ trang nhà tài trợ (thường là .org, rất đúng chủ đề)."},
+  {"name": "Blog fantasy football", "url": "https://www.google.com/search?q=fantasy+football+blog+%22write+for+us%22", "kind": "outreach", "priority": 60, "topics": "fantasy football", "rules": "Góc nội dung: áo/đồ cho league fantasy, giải thưởng cho người thắng."},
+
+  {"name": "Qwoted", "url": "https://www.qwoted.com", "kind": "pr", "priority": 62, "topics": "pr,journalists", "rules": "Trả lời phóng viên về cá nhân hoá sản phẩm, quà tặng, kinh doanh in theo yêu cầu."},
+  {"name": "Featured", "url": "https://featured.com", "kind": "pr", "priority": 60, "topics": "pr,expert quotes", "rules": "Trả lời câu hỏi chuyên gia (ecommerce, print-on-demand, quà tặng); được chọn sẽ có link."},
+  {"name": "SourceBottle", "url": "https://www.sourcebottle.com", "kind": "pr", "priority": 45, "topics": "pr,journalists", "rules": "Yêu cầu từ phóng viên, nhiều ở AU/UK."},
+  {"name": "Help a Reporter (HARO)", "url": "https://www.helpareporter.com", "kind": "pr", "priority": 45, "topics": "pr,journalists", "rules": "Kiểm tra dịch vụ còn hoạt động và điều kiện."},
+
+  {"name": "Slickdeals", "url": "https://slickdeals.net", "kind": "deals", "priority": 45, "topics": "deals,ecommerce", "rules": "Người bán tự đăng bị hạn chế; deal được cộng đồng đăng = mention thật."}
+]

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Đợt index</h1>
+<p class="muted small">Gom các link đang live nhưng chưa index thành từng đợt. Xuất danh sách URL để gửi index,
+  đánh dấu ngày gửi, rồi theo dõi tỉ lệ index của từng đợt.</p>
+
+<div class="card">
+  <h2>Tạo đợt mới</h2>
+  <form class="inline" method="post" action="/index-batches">
+    <label>Tên đợt<input name="name" placeholder="VD: Đợt 1 – hạng A"></label>
+    <label>Web<select name="property_id"><option value="">Tất cả web</option>
+      {% for w in waiting %}<option value="{{ w.id }}">{{ w.name }} ({{ w.n }} link chờ)</option>{% endfor %}</select></label>
+    <label>Số link tối đa<input name="limit" type="number" value="50" min="1" style="width:90px"></label>
+    <button>Tạo đợt</button>
+  </form>
+  <p class="muted small">Ưu tiên hạng A → B → C, link cũ trước. Chỉ lấy link đang live, chưa index, chưa thuộc đợt nào.</p>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>Đợt</th><th>Tạo lúc</th><th>Đã gửi index</th><th class="num">Tổng</th>
+      <th class="num">Đã index</th><th class="num">Chưa</th><th class="num">Chưa kiểm tra</th><th class="num">Tỉ lệ</th></tr></thead>
+    <tbody>
+    {% for b in batches %}
+      <tr>
+        <td><a href="/index-batches/{{ b.id }}"><b>{{ b.name }}</b></a></td>
+        <td class="small muted">{{ b.created_at }}</td>
+        <td class="small">{{ b.submitted_at or '—' }}</td>
+        <td class="num">{{ b.total }}</td>
+        <td class="num">{{ b.indexed or 0 }}</td>
+        <td class="num">{{ b.not_indexed or 0 }}</td>
+        <td class="num">{{ b.unchecked or 0 }}</td>
+        <td class="num">{{ '%d%%'|format(100 * (b.indexed or 0) / b.total) if b.total else '—' }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="8" class="muted">Chưa có đợt nào.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
